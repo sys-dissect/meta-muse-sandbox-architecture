@@ -1,5 +1,13 @@
 # Meta Muse Systems Architecture
 
+> Part of the sys-dissect empirical sandbox series by Onkar Badve. Comparison matrix and sibling teardowns: [github.com/sys-dissect](https://github.com/sys-dissect). Siblings: [Gemini Spark](https://github.com/sys-dissect/gemini-spark-sandbox-architecture), [Gemini Notebook (NotebookLM)](https://github.com/sys-dissect/gemini-notebook-sandbox-architecture), [Google Jules](https://github.com/sys-dissect/google-jules-sandbox-architecture).
+
+| Runtime | Isolation | CPU / RAM | Kernel | Egress | Persistence | Measured |
+|---|---|---|---|---|---|---|
+| Cloud Hypervisor VM + systemd-nspawn cell | user namespace (uid 0 -> 131072), seccomp BPF | 2 vCPU, 8 GiB | Linux 7.0.0-38-generic (Ubuntu 24.04.5) | TLS-intercepting proxy, synthetic DNS (198.18.0.0/15) | home dir durable across redeploys; cross-reset untested in Sep pass | 2026-09-29 |
+
+
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Ubuntu%2024.04%20%7C%20Linux%207.0-informational.svg)](part1-the-cage/)
 [![Isolation](https://img.shields.io/badge/Isolation-Cloud%20Hypervisor%20%2B%20nspawn-orange.svg)](part1-the-cage/)
@@ -133,3 +141,14 @@ All proprietary session identifiers, internal hostnames (`*.metaaivm.com`), acce
 ## License & Attribution
 
 Published by [sys-dissect](https://github.com/sys-dissect). Released under the MIT License.
+
+## Cite this
+
+```bibtex
+@misc{badve2026meta,
+  author = {Badve, Onkar (sys-dissect)},
+  title  = {Meta Muse sandbox architecture},
+  year   = {2026},
+  url    = {https://github.com/sys-dissect/meta-muse-sandbox-architecture}
+}
+```

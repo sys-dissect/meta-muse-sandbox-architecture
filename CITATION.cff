@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Meta Muse sandbox architecture"
+authors:
+  - family-names: "Badve"
+    given-names: "Onkar"
+    alias: "sys-dissect"
+version: "1.0.0"
+date-released: "2026-09-29"
+url: "https://github.com/sys-dissect/meta-muse-sandbox-architecture"
+license: "MIT"
