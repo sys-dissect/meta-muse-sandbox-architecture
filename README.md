@@ -29,7 +29,7 @@ While Meta published their high-level Secure VM design (Sept 8, 2026), this repo
 3. **AF_VSOCK Hypervisor Channel:** Confirmed connectivity to CID 2 (the hypervisor host) on port 512, identifying the narrow guest-host boundary.
 4. **Transparent Compression Accounting:** 2 GB of zeroes written to `/var/cache/apt/archives` consumed only ~58 MB of physical storage, verifying Btrfs `compress-force=zstd:3` overmount behavior.
 5. **The 100-Binary Suite & Multi-Call Engine:** Full static dissection of `/opt/hatch/bin/`, discovering the 17-applet `hatch-multicall` architecture (Inode 1062), `spawnd` eBPF gatekeeping, and pure Rust 1.97.1 toolchain.
-6. **Observed Sentinel Interception:** Empirical capture of real-time stream scrubbing and transcript excision when credentials were leaked during diagnostics, forcing an immediate out-of-band agent re-steering.
+6. **Observed Sentinel Interception:** A single observed interception consistent with real-time stream scrubbing and transcript excision when credentials were leaked during diagnostics, followed by out-of-band agent re-steering. One incident; it does not prove the full mechanism (see part 3 for limits).
 
 ---
 
@@ -63,7 +63,7 @@ This research builds on and cross-verifies earlier disclosures, binary teardowns
 - **Jahanzaib.ai Architecture Breakdown** ([jahanzaib.ai](https://www.jahanzaib.ai/blog/meta-muse-personal-ai-agent-security-architecture)): Summary of Meta's post, highlighting `io_uring` removal, capability stripping (`CAP_SYS_PTRACE`, `CAP_NET_ADMIN`), and containerized credentials.
   *What this repo adds:* Direct syscall probe matrices verifying `io_uring` denial and exact capability masks.
 - **Forkast News Sentinel Analysis** ([forkast.news](https://forkast.news/metas-muse-agent-lives-behind-a-kernel-level-sentinel-the-architecture-reveals-where-agent-security-is-heading/)): Deep dive into Sentinel's kernel-level design, eBPF taint tracking, and credential surrogation (Sept 24, 2026).
-  *What this repo adds:* Empirical capture of in-flight Sentinel output scrubbing and transcript excision during active agent execution.
+  *What this repo adds:* An in-product observation of an interception consistent with in-flight Sentinel output scrubbing during active agent execution (single incident, limits in part 3).
 - **Ranzware Host Hardware Profiling** ([ranzware.com](https://ranzware.com/meta-muse-runs-agents-on-amd-epyc-turin-hosts-with-two-cores-and-8gb-of-memory)): Reported host specs (AMD EPYC Turin 9D25, 2 cores, 8 GB RAM, Ubuntu 24.04, Linux 7.0).
   *What this repo adds:* In-guest `/proc/cpuinfo`, DMI, and KVM hypervisor flag confirmation matching these specs.
 - **The Information / Business Standard Reporting** ([Business Standard](https://www.business-standard.com/amp/technology/artificial-intelligence/how-ai-agent-risks-are-moving-from-developer-sandboxes-to-consumers-126090800873_1.html)): Investigative coverage of the "hard gate" authorization model and credential-vault design.
